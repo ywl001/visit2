@@ -1,0 +1,198 @@
+<view class="page">
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">走访对象类型</text>
+    </view>
+    <radio-group class="type-group" bindchange="onVisitTypeChange">
+      <label class="type-option {{visitType === 'household' ? 'active' : ''}}">
+        <radio value="household" checked="{{visitType === 'household'}}" color="#1677ff" />住户
+      </label>
+      <label class="type-option {{visitType === 'merchant' ? 'active' : ''}}">
+        <radio value="merchant" checked="{{visitType === 'merchant'}}" color="#1677ff" />商户
+      </label>
+    </radio-group>
+  </view>
+
+  <view class="card">
+    <view class="field">
+      <text class="label">走访单位</text>
+      <input class="input" value="{{settings.submit_unit}}" data-field="submit_unit" bindinput="onSettingInput" placeholder="请输入" />
+    </view>
+    <view class="field">
+      <text class="label">走访人</text>
+      <input class="input" value="{{settings.visitor}}" data-field="visitor" bindinput="onSettingInput" placeholder="请输入" />
+    </view>
+    <view class="field">
+      <text class="label">走访时间</text>
+      <text class="value">{{visit_time}}</text>
+    </view>
+    <view class="field">
+      <text class="label">走访地址</text>
+      <input class="input" value="{{visitAddress}}" bindinput="onAddressInput" placeholder="请输入走访地址" />
+    </view>
+  </view>
+
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">被走访对象 / 房主</text>
+      <text class="link" bindtap="onPickOwner">{{owner.name ? '更换' : '+ 添加'}}</text>
+    </view>
+    <view class="owner-info" wx:if="{{owner.name}}" bindtap="onEditOwner">
+      <view class="owner-name">{{owner.name}}</view>
+      <view class="owner-sub">身份证号：{{owner.pid}}</view>
+      <view class="owner-sub">电话：{{owner.tel}}</view>
+      <text class="owner-edit">编辑</text>
+    </view>
+    <view class="res-empty" wx:else>暂无房主信息，可点击右上角添加</view>
+  </view>
+
+  <view class="card" wx:if="{{visitType === 'merchant'}}">
+    <view class="card-header">
+      <text class="card-title">经营信息</text>
+    </view>
+    <view class="field">
+      <text class="label">营业执照名称</text>
+      <input class="input" value="{{business.license_name}}" data-field="license_name" bindinput="onBusinessInput" placeholder="请输入营业执照名称" />
+    </view>
+    <view class="field">
+      <text class="label">营业执照编号</text>
+      <input class="input" value="{{business.license_no}}" data-field="license_no" bindinput="onBusinessInput" placeholder="请输入营业执照编号" />
+    </view>
+  </view>
+
+  <view class="card" wx:if="{{visitType === 'merchant'}}">
+    <view class="card-header">
+      <text class="card-title">法人信息</text>
+      <text class="link" bindtap="onPickLegalPerson">{{business.legal_person_name ? '更换' : '+ 添加'}}</text>
+    </view>
+    <block wx:if="{{business.legal_person_name}}">
+      <view class="owner-name">{{business.legal_person_name}}</view>
+      <view class="owner-sub">法人身份证号：{{business.legal_person_pid}}</view>
+      <view class="owner-sub">电话：{{business.legal_person_tel}}</view>
+    </block>
+    <view class="res-empty" wx:else>暂无法人信息，可点击右上角添加</view>
+  </view>
+
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">{{visitType === 'merchant' ? '从业人员' : '居住人员'}}（{{residents.length}} 人）</text>
+      <text class="link" bindtap="onAddResident">+ 添加</text>
+    </view>
+    <view class="res-head">
+      <text class="c-name">姓名</text>
+      <text class="c-pid">身份证号</text>
+      <text class="c-tel">联系电话</text>
+    </view>
+    <view class="res-row" wx:for="{{residents}}" wx:key="index" data-index="{{index}}" bindtap="onEditResident">
+      <text class="c-name">{{item.name}}</text>
+      <text class="c-pid">{{item.pid}}</text>
+      <text class="c-tel">{{item.tel}}</text>
+    </view>
+    <view class="res-empty" wx:if="{{residents.length === 0}}">暂无{{visitType === 'merchant' ? '从业人员' : '居住人员'}}，可点击右上角添加</view>
+  </view>
+
+  <view class="card">
+    <view class="card-header">
+      <text class="card-title">备注 / 群众反映问题</text>
+    </view>
+    <textarea class="remark-input" value="{{remark}}" bindinput="onRemarkInput" placeholder="手动填写群众反映的问题等（选填）" maxlength="500" auto-height />
+  </view>
+
+  <view class="card">
+    <view class="card-title">走访情况（可修改，默认已勾选）</view>
+    <view class="opt-group" wx:for="{{optionGroups}}" wx:for-item="group" wx:for-index="gi" wx:key="key">
+      <view class="opt-title">{{group.title}}</view>
+      <view class="opt-list">
+        <view class="opt-item {{opt.checked ? 'checked' : ''}}" wx:for="{{group.options}}" wx:for-item="opt" wx:for-index="oi" wx:key="label"
+          data-gi="{{gi}}" data-oi="{{oi}}" bindtap="onToggleOption">
+          <text class="opt-box">{{opt.checked ? '☑' : '□'}}</text><text>{{opt.label}}</text>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <view class="bottom-actions">
+    <button class="btn-save" bindtap="onSave">保存</button>
+    <button class="btn-generate" bindtap="onGenerate">生成打印表</button>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{showPersonPicker}}" bindtap="onClosePersonPicker">
+  <view class="modal" catchtap="noop">
+    <view class="modal-title">
+      {{pickerTarget === 'owner' ? '选择房主 / 被走访对象' : (pickerTarget === 'legal_person' ? '选择法人' : '从人员库添加' + (visitType === 'merchant' ? '从业人员' : '居住人员'))}}
+    </view>
+    <view class="picker-search">
+      <input class="picker-input" value="{{pickerKeyword}}" type="text" confirm-type="search"
+        placeholder="姓名 / 身份证，可加年份" bindinput="onPickerInput" bindconfirm="onPickerSearch" />
+      <button class="picker-btn" size="mini" bindtap="onPickerSearch">查询</button>
+    </view>
+    <view class="picker-list">
+      <view class="picker-item" wx:for="{{pickerResults}}" wx:key="_id" data-index="{{index}}" bindtap="onPickPerson">
+        <view class="person-row">
+          <text class="person-name">{{item.name}}</text>
+          <text class="tag" wx:if="{{item.relation}}">{{item.relation}}</text>
+        </view>
+        <view class="person-sub">{{item.pid}}</view>
+        <view class="person-sub">{{item.station}} · {{item.address}}</view>
+      </view>
+      <view class="res-empty" wx:if="{{pickerSearched && pickerResults.length === 0}}">人员库中未查询到，可手动添加</view>
+    </view>
+    <button class="manual-btn" bindtap="onManualAddResident">库中无此人？手动添加</button>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{showResidentEdit}}" bindtap="onCloseResidentEdit">
+  <view class="modal" catchtap="noop">
+    <view class="modal-title">{{editTitle}}</view>
+    <view class="field">
+      <text class="label">姓名</text>
+      <input class="input" value="{{editResident.name}}" data-field="name" bindinput="onEditInput" placeholder="姓名" />
+    </view>
+    <view class="field">
+      <text class="label">身份证号</text>
+      <input class="input" value="{{editResident.pid}}" data-field="pid" bindinput="onEditInput" placeholder="身份证号" />
+    </view>
+    <view class="field" wx:if="{{editPurpose === 'resident'}}">
+      <text class="label">户籍所在地</text>
+      <input class="input" value="{{editResident.hukou}}" data-field="hukou" bindinput="onEditInput" placeholder="选填" />
+      <text class="clear-btn" wx:if="{{editResident.hukou}}" bindtap="onClearHukou">清除</text>
+    </view>
+    <view class="field">
+      <text class="label">联系电话</text>
+      <input class="input" value="{{editResident.tel}}" data-field="tel" bindinput="onEditInput" placeholder="电话" />
+    </view>
+    <view class="field occ-field" wx:if="{{editPurpose === 'resident'}}">
+      <text class="label">职业</text>
+      <input class="input" value="{{editResident.occupation}}" data-field="occupation" bindinput="onEditInput" placeholder="选填或点选下方贴纸" />
+    </view>
+    <view class="occ-tags" wx:if="{{editPurpose === 'resident'}}">
+      <view class="occ-header">
+        <text class="occ-title">职业贴纸</text>
+        <text class="tag-add" bindtap="onAddOccTag">+ 添加贴纸</text>
+      </view>
+      <view class="occ-list">
+        <view class="tag-chip {{editResident.occupation === item ? 'active' : ''}}" wx:for="{{occupationTags}}" wx:key="*this" data-tag="{{item}}" bindtap="onPickOccupation">
+          <text>{{item}}</text>
+          <text class="tag-del" data-tag="{{item}}" catchtap="onDeleteOccTag">×</text>
+        </view>
+      </view>
+    </view>
+    <view class="modal-actions">
+      <button class="danger-btn" wx:if="{{editIndex >= 0}}" bindtap="onDeleteResident">删除</button>
+      <button class="primary-btn inline" bindtap="onConfirmResident">确定</button>
+    </view>
+  </view>
+</view>
+
+<view class="mask" wx:if="{{showOccTagModal}}" bindtap="onCloseOccTagModal">
+  <view class="modal" catchtap="noop">
+    <view class="modal-title">添加职业贴纸</view>
+    <input class="tag-input" value="{{newOccTag}}" bindinput="onNewOccTagInput" placeholder="如：务农 / 个体经营" focus />
+    <view class="modal-tip">保存常用职业，点击贴纸即可填入职业栏，也可手动输入</view>
+    <view class="modal-actions">
+      <button class="modal-btn cancel" bindtap="onCloseOccTagModal">取消</button>
+      <button class="modal-btn confirm" bindtap="onConfirmOccTag">保存</button>
+    </view>
+  </view>
+</view>

@@ -1,0 +1,21 @@
+<view class="page">
+  <view class="section-title">走访记录（{{records.length}}）</view>
+  <view class="card" wx:for="{{records}}" wx:key="_id">
+    <view class="row" data-index="{{index}}" bindtap="onOpenRecord">
+      <view class="person-row">
+        <text class="person-name">{{item.owner.name}}</text>
+        <text class="tag" wx:if="{{item.visit_type === 'merchant'}}">商户</text>
+        <text class="tag" wx:else>住户</text>
+      </view>
+      <view class="person-sub">{{item.visit_address}}</view>
+      <view class="person-sub">{{item.visit_time}}</view>
+      <view class="person-sub" wx:if="{{item.visit_type === 'merchant'}}">营业执照：{{(item.business && item.business.license_name) || '未填写'}}</view>
+      <view class="person-sub">{{item.visit_type === 'merchant' ? '从业人员' : '居住人员'}} {{item.residents.length}} 人</view>
+    </view>
+    <view class="card-actions">
+      <button class="act-btn" size="mini" data-index="{{index}}" bindtap="onOpenRecord">查看 / 修改</button>
+      <button class="act-btn danger" size="mini" data-index="{{index}}" bindtap="onDelete">删除</button>
+    </view>
+  </view>
+  <view class="empty" wx:if="{{records.length === 0}}">暂无走访记录</view>
+</view>

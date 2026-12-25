@@ -1,0 +1,47 @@
+<view class="page">
+  <view class="field-row">
+    <text class="field-label">走访单位</text>
+    <input class="field-input" type="text" value="{{submitUnit}}" bindinput="onSubmitUnitInput"
+      placeholder="必填，自动记忆" />
+  </view>
+  <view class="field-row">
+    <text class="field-label">走访人</text>
+    <input class="field-input" type="text" value="{{visitor}}" bindinput="onVisitorInput"
+      placeholder="必填，自动记忆" />
+  </view>
+  <view class="field-row">
+    <text class="field-label">走访地址</text>
+    <input class="field-input" type="text" value="{{visitAddress}}" bindinput="onAddressInput"
+      placeholder="必填，自动记忆" />
+    <text class="clear-btn" wx:if="{{visitAddress}}" bindtap="onClearAddress">清除</text>
+  </view>
+
+  <view class="tag-card">
+    <view class="tag-header">
+      <text class="tag-title">地址贴纸（点一下追加到地址）</text>
+      <text class="tag-add" bindtap="onAddTag">+ 添加贴纸</text>
+    </view>
+    <view class="tag-list" wx:if="{{addressTags.length > 0}}">
+      <view class="tag-chip" wx:for="{{addressTags}}" wx:key="*this" data-tag="{{item}}" bindtap="onPickTag">
+        <text class="tag-text">{{item}}</text>
+        <text class="tag-del" data-tag="{{item}}" catchtap="onDeleteTag">×</text>
+      </view>
+    </view>
+    <view class="tag-empty" wx:else>把常用地址片段（如：紫金花园、1-、101）存成贴纸，走访时依次点击追加组合成完整地址</view>
+  </view>
+
+  <button class="visit-btn" bindtap="onStartVisit">走访</button>
+  <button class="records-btn" bindtap="onOpenRecords">走访记录</button>
+</view>
+
+<view class="mask" wx:if="{{showTagModal}}" bindtap="onCloseTagModal">
+  <view class="modal" catchtap="noop">
+    <view class="modal-title">添加地址贴纸</view>
+    <input class="tag-input" value="{{newTag}}" bindinput="onNewTagInput" placeholder="如：紫金花园 / 1- / 101" focus />
+    <view class="modal-tip">保存常用地址片段，走访时依次点击贴纸追加，组合成完整地址</view>
+    <view class="modal-actions">
+      <button class="modal-btn cancel" bindtap="onCloseTagModal">取消</button>
+      <button class="modal-btn confirm" bindtap="onConfirmTag">保存</button>
+    </view>
+  </view>
+</view>

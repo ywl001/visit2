@@ -1,0 +1,171 @@
+.page {
+  min-height: 100vh;
+  background: #f5f6f8;
+  padding: 24rpx 24rpx 48rpx;
+  box-sizing: border-box;
+}
+
+.field-row {
+  display: flex;
+  align-items: center;
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 12rpx 16rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.field-label {
+  width: 140rpx;
+  font-size: 28rpx;
+  color: #444;
+  flex-shrink: 0;
+}
+
+.field-input {
+  flex: 1;
+  height: 64rpx;
+  font-size: 30rpx;
+}
+
+.clear-btn {
+  font-size: 24rpx;
+  color: #999;
+  padding: 8rpx 12rpx;
+  flex-shrink: 0;
+}
+
+.tag-card {
+  background: #fff;
+  border-radius: 12rpx;
+  padding: 20rpx 24rpx;
+  margin-bottom: 16rpx;
+  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.04);
+}
+
+.tag-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16rpx;
+}
+
+.tag-title {
+  font-size: 28rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+.tag-add {
+  font-size: 26rpx;
+  color: #1677ff;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16rpx;
+}
+
+.tag-chip {
+  display: flex;
+  align-items: center;
+  gap: 8rpx;
+  background: #eef5ff;
+  border: 1rpx solid #d9e6ff;
+  color: #1677ff;
+  border-radius: 8rpx;
+  padding: 10rpx 18rpx;
+  font-size: 26rpx;
+}
+
+.tag-del {
+  font-size: 30rpx;
+  color: #8aa8d8;
+  line-height: 1;
+}
+
+.tag-empty {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.6;
+}
+
+.visit-btn {
+  margin-top: 32rpx;
+  background: #1677ff;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 32rpx;
+}
+
+.records-btn {
+  margin-top: 24rpx;
+  background: #fff;
+  color: #1677ff;
+  border: 1rpx solid #d9e6ff;
+  border-radius: 12rpx;
+  font-size: 28rpx;
+}
+
+.mask {
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  z-index: 100;
+}
+
+.modal {
+  width: 620rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 32rpx;
+}
+
+.modal-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  text-align: center;
+  margin-bottom: 24rpx;
+}
+
+.tag-input {
+  border: 1rpx solid #d9d9d9;
+  border-radius: 8rpx;
+  padding: 16rpx;
+  font-size: 28rpx;
+  height: 72rpx;
+}
+
+.modal-tip {
+  font-size: 24rpx;
+  color: #999;
+  line-height: 1.6;
+  margin-top: 16rpx;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 20rpx;
+  margin-top: 28rpx;
+}
+
+.modal-btn {
+  flex: 1;
+  margin: 0;
+  border-radius: 10rpx;
+  font-size: 28rpx;
+}
+
+.modal-btn.cancel {
+  background: #f5f6f8;
+  color: #666;
+}
+
+.modal-btn.confirm {
+  background: #1677ff;
+  color: #fff;
+}

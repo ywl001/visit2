@@ -70,19 +70,29 @@
 .tag-chip {
   display: flex;
   align-items: center;
-  gap: 8rpx;
+  gap: 32rpx;
   background: #eef5ff;
   border: 1rpx solid #d9e6ff;
   color: #1677ff;
-  border-radius: 8rpx;
-  padding: 10rpx 18rpx;
-  font-size: 26rpx;
+  border-radius: 10rpx;
+  padding: 14rpx 14rpx 14rpx 22rpx;
+  min-height: 76rpx;
+  box-sizing: border-box;
+  font-size: 28rpx;
 }
 
 .tag-del {
-  font-size: 30rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  font-size: 34rpx;
   color: #8aa8d8;
   line-height: 1;
+  background: #dce9ff;
+  border-radius: 8rpx;
+  flex-shrink: 0;
 }
 
 .tag-empty {

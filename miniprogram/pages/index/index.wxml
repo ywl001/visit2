@@ -24,7 +24,7 @@
     <view class="tag-list" wx:if="{{addressTags.length > 0}}">
       <view class="tag-chip" wx:for="{{addressTags}}" wx:key="*this" data-tag="{{item}}" bindtap="onPickTag">
         <text class="tag-text">{{item}}</text>
-        <text class="tag-del" data-tag="{{item}}" catchtap="onDeleteTag">×</text>
+        <view class="tag-del" data-tag="{{item}}" catchtap="onDeleteTag">×</view>
       </view>
     </view>
     <view class="tag-empty" wx:else>把常用地址片段（如：紫金花园、1-、101）存成贴纸，走访时依次点击追加组合成完整地址</view>

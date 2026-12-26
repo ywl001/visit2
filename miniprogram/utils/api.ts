@@ -1,6 +1,32 @@
 import { Person, VisitRecord } from './types'
 
 const db = wx.cloud.database()
+const OPENID_STORAGE_KEY = 'visit_current_openid'
+let openidTask: Promise<string> | null = null
+
+export function getCurrentOpenId(): Promise<string> {
+  const cached = wx.getStorageSync(OPENID_STORAGE_KEY)
+  if (typeof cached === 'string' && cached) return Promise.resolve(cached)
+  if (!openidTask) {
+    openidTask = (async () => {
+      const res = await wx.cloud.callFunction({ name: 'getOpenId' })
+      const result = res.result as
+        | string
+        | { _openid?: string; openid?: string; OPENID?: string }
+        | undefined
+      const openid = typeof result === 'string'
+        ? result
+        : result?._openid || result?.openid || result?.OPENID || ''
+      if (!openid) throw new Error('无法获取当前用户标识')
+      wx.setStorageSync(OPENID_STORAGE_KEY, openid)
+      return openid
+    })().catch(e => {
+      openidTask = null
+      throw e
+    })
+  }
+  return openidTask
+}
 
 function fail(e: unknown, fallback: string): Error {
   const msg = (e as { errMsg?: string })?.errMsg || ''
@@ -76,12 +102,23 @@ export async function saveVisit(record: VisitRecord): Promise<void> {
 }
 
 export async function listVisits(): Promise<VisitRecord[]> {
+  const PAGE_SIZE = 20
+  const result: VisitRecord[] = []
+  let skip = 0
   try {
-    const res = await db.collection('visits')
-      .orderBy('updated_at', 'desc')
-      .limit(20)
-      .get()
-    return res.data as VisitRecord[]
+    const openid = await getCurrentOpenId()
+    while (true) {
+      let query = db.collection('visits')
+        .where({ _openid: openid })
+        .orderBy('updated_at', 'desc')
+      if (skip > 0) query = query.skip(skip)
+      const res = await query.limit(PAGE_SIZE).get()
+      const data = res.data as VisitRecord[]
+      result.push(...data)
+      if (data.length < PAGE_SIZE) break
+      skip += PAGE_SIZE
+    }
+    return result
   } catch (e) {
     throw fail(e, '读取走访记录失败')
   }

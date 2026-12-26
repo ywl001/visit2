@@ -378,19 +378,21 @@
 .occ-list {
   display: flex;
   flex-wrap: wrap;
-  gap: 12rpx;
+  gap: 16rpx;
 }
 
 .tag-chip {
   display: flex;
   align-items: center;
-  gap: 8rpx;
-  font-size: 24rpx;
+  gap: 32rpx;
+  font-size: 28rpx;
   color: #444;
   background: #f5f6f8;
   border: 1rpx solid #e5e5e5;
-  border-radius: 8rpx;
-  padding: 8rpx 14rpx;
+  border-radius: 10rpx;
+  padding: 14rpx 14rpx 14rpx 22rpx;
+  min-height: 76rpx;
+  box-sizing: border-box;
 }
 
 .tag-chip.active {
@@ -400,9 +402,17 @@
 }
 
 .tag-del {
-  font-size: 26rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 56rpx;
+  height: 56rpx;
+  font-size: 34rpx;
   color: #999;
   line-height: 1;
+  background: #e9ebef;
+  border-radius: 8rpx;
+  flex-shrink: 0;
 }
 
 .tag-input {

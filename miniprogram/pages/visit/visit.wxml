@@ -174,7 +174,7 @@
       <view class="occ-list">
         <view class="tag-chip {{editResident.occupation === item ? 'active' : ''}}" wx:for="{{occupationTags}}" wx:key="*this" data-tag="{{item}}" bindtap="onPickOccupation">
           <text>{{item}}</text>
-          <text class="tag-del" data-tag="{{item}}" catchtap="onDeleteOccTag">×</text>
+          <view class="tag-del" data-tag="{{item}}" catchtap="onDeleteOccTag">×</view>
         </view>
       </view>
     </view>
